@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Proposal 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      position: relative;
+      width: 350px;
+      height: 500px;
+    }
+
+    h1 {
+      color: #e91e63;
+    }
+
+    p {
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.25s ease;
+      font-weight: bold;
+    }
+
+    #yesBtn {
+      background-color: #ff4081;
+      color: white;
+      left: 70px;
+      bottom: 40px;
+    }
+
+    #yesBtn:hover {
+      background-color: #e91e63;
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background-color: #9e9e9e;
+      color: white;
+      position: absolute;
+      left: 220px;
+      top: 170px;
+    }
+
+    
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="container">
+      <h1>Will you be my Valentine? 🌹</h1>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW8wd2ZsMjFteHIya3Vlb2x2aWpzY25vMWIzdHlyMnFheTZmcjJqZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/43wR1f8QU9KApWKjYt/giphy.gif" alt="">
+    
+
+
+    <button id="yesBtn" onclick="goToLovePage()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No 🙈</button>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function goToLovePage() {
+      // Redirect to another website (change link if you want)
+      window.location.href = "yes.html";
+    }
+
+    function moveNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      const container = document.querySelector(".container");
+
+      const maxX = container.clientWidth - noBtn.clientWidth;
+      const maxY = container.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.floor(Math.random() * maxX)+1;
+      const randomY = Math.floor(Math.random() * maxY)+1;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
